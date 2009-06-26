@@ -5,14 +5,14 @@
 
 #define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
 
-static unsigned int halibut_row_gpios[] = { 31, 32, 33, 34, 35, 41 };
-static unsigned int halibut_col_gpios[] = { 36, 37, 38, 39, 40 };
+static unsigned int halibut_row_gpios[] = { 31, 32, 33, 34, 35, 36 };
+static unsigned int halibut_col_gpios[] = { 38, 39, 40, 41,42 };
 
 static unsigned int halibut_key_map[] = {
     [11] = BOOT_KEY_CONTINUE_BOOT,      /* FA on SURF, B on FFA */
     [23] = BOOT_KEY_STOP_BOOT,          /* FB on SURF */
     [27] = BOOT_KEY_STOP_BOOT,          /* 2 on FFA */
-    [25] = BOOT_KEY_STOP_BOOT,          /* top left key on 8K FFA */
+    [28] = BOOT_KEY_STOP_BOOT,          /* top left key on 8K FFA */
 };
 
 static gpio_keypad_info halibut_keypad = {
