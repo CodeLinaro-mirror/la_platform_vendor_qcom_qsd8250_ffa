@@ -68,10 +68,13 @@ void board_init()
         }
     }
 
+#ifdef BOOT_DEBUG
     clock_enable(UART3_CLK);
     clock_set_rate(UART3_CLK, 19200000 / 4);
 
     uart_init(2);
+#endif
+
 }
 
 void board_usb_init(void)
