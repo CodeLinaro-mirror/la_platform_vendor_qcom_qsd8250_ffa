@@ -21,22 +21,18 @@
 
 ptentry PTABLE[] = {
     {
-        //.start = 360,
         .start = 420,
         .length = 40,
         .name = "boot",
     },
     {
-        //.start = 416,
         .start = 476,
-        .length = 512,
+        .length = 552,
         .name = "system",
     },
     {
-        //.start = 928,
-        .start = 988,
-        //.length =  95 + 1024,
-        .length =  35 + 1024,
+        .start = 1028,
+        .length = 1024 - 5,
         .name = "userdata",
     },
     {
