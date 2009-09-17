@@ -27,12 +27,27 @@ ptentry PTABLE[] = {
     },
     {
         .start = 476,
+        .length = 40,
+        .name = "cache",
+    },
+    {
+        .start = 516,
+        .length = 40,
+        .name = "recovery",
+    },
+    {
+        .start = 556,
+        .length = 3,
+        .name = "splash",
+    },
+    {
+        .start = 559,
         .length = 552,
         .name = "system",
     },
     {
-        .start = 1028,
-        .length = 1024 - 5,
+        .start = 1111,
+        .length = 936,
         .name = "userdata",
     },
     {
