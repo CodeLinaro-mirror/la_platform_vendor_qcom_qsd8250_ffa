@@ -19,34 +19,35 @@
 #include <boot/flash.h>
 #include <qsd8k/shared.h>
 
+static unsigned apps_flash_start = 380;
 ptentry PTABLE[] = {
     {
-        .start = 420,
+        .start = 40,
         .length = 40,
         .name = "boot",
     },
     {
-        .start = 476,
+        .start = 96,
         .length = 40,
         .name = "cache",
     },
     {
-        .start = 516,
+        .start = 136,
         .length = 40,
         .name = "recovery",
     },
     {
-        .start = 556,
+        .start = 176,
         .length = 3,
         .name = "splash",
     },
     {
-        .start = 559,
+        .start = 179,
         .length = 552,
         .name = "system",
     },
     {
-        .start = 1111,
+        .start = 731,
         .length = 936,
         .name = "userdata",
     },
@@ -73,12 +74,24 @@ void board_init()
     /* if we already have partitions from elsewhere,
     ** don't use the hardcoded ones
     */
+
+    if(smem_ptable_get_apps_flash_start() != 0xFFFFFFFF) {
+        apps_flash_start = smem_ptable_get_apps_flash_start();
+    }
+
     if(flash_get_ptn_count() == 0) {
         for(n = 0; PTABLE[n].name[0]; n++) {
+            PTABLE[n].start += apps_flash_start;
             flash_add_ptn(PTABLE + n);
         }
     }
 
+    // add modem partition
+    ptentry* modem_ptentry = smem_ptable_get_modem_ptentry();
+    if (modem_ptentry) {
+        flash_add_ptn(modem_ptentry);
+    }
+ 
 #ifdef BOOT_DEBUG
     clock_enable(UART3_CLK);
     clock_set_rate(UART3_CLK, 19200000 / 4);
