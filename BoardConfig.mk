@@ -20,7 +20,6 @@
 ifeq ($(QC_PROP),true)
     
     BOARD_USES_QCOM_HARDWARE := true
-    BOARD_USES_QCOM_8x_CHIPSET := true
     BOARD_USES_ADRENO_200 := true
     BOARD_USE_QCOM_TESTONLY := true
 
@@ -31,7 +30,6 @@ ifeq ($(QC_PROP),true)
     endif  # !BUILD_TINY_ANDROID
 
     BOARD_USES_QCOM_HARDWARE := true
-    BOARD_USES_QCOM_8x_CHIPSET := true
     BOARD_USES_ADRENO_200 := true
     BOARD_USE_QCOM_TESTONLY := true
 
