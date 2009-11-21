@@ -41,7 +41,7 @@ else
 endif # QC_PROP
 
 TARGET_NO_BOOTLOADER := true
-TARGET_NO_KERNEL := true
+TARGET_NO_KERNEL := false
 TARGET_NO_RADIOIMAGE := true
 
 TARGET_GLOBAL_CFLAGS += -mfpu=vfp -mfloat-abi=softfp
@@ -52,5 +52,8 @@ ARCH_ARM_HAVE_TLS_REGISTER := true
 
 TARGET_HARDWARE_3D := false
 TARGET_BOARD_PLATFORM := qsd8k
+
+BOARD_KERNEL_BASE    := 0x00200000
+BOARD_NAND_PAGE_SIZE := 2048
 
 BOARD_KERNEL_CMDLINE := console=ttyDCC0 androidboot.hardware=qcom
