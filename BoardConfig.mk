@@ -26,8 +26,7 @@ ifeq ($(QC_PROP),true)
     ifneq ($(BUILD_TINY_ANDROID), true)
     BOARD_GPS_LIBRARIES := libloc_api
     BOARD_HAVE_BLUETOOTH := true
-#   BOARD_CAMERA_LIBRARIES := libcamera
-    USE_CAMERA_STUB := true
+    BOARD_CAMERA_LIBRARIES := libcamera
     endif  # !BUILD_TINY_ANDROID
 
     BOARD_USES_QCOM_HARDWARE := true
