@@ -1,0 +1,14 @@
+CC = arm-eabi-gcc
+AR = arm-eabi-ar
+
+OBJ = board.o keypad.o panel.o
+
+CFLAGS := -c -O2 -g -W -Wall
+CFLAGS += -march=armv6
+CFLAGS += -I../../legacy/include
+
+%.o: %.c
+	$(CC) $(CFLAGS) $< -o $@
+
+libboot_board_qsd8250_ffa.a: $(OBJ)
+	$(AR) $(ARFLAGS) $@ $^
