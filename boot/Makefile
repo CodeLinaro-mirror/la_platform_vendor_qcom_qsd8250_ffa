@@ -1,5 +1,5 @@
-CC = arm-eabi-gcc
-AR = arm-eabi-ar
+CC = arm-none-linux-gnueabi-gcc
+AR = arm-none-linux-gnueabi-ar
 
 OBJ = board.o keypad.o panel.o
 
