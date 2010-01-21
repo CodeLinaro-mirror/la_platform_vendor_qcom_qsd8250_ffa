@@ -13,3 +13,7 @@ CFLAGS += -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-exceptions
 
 libboot_board_qsd8250_ffa.a: $(OBJ)
 	$(AR) $(ARFLAGS) $@ $^
+
+.PHONY : clean
+clean:
+	rm -rf $(OBJ) libboot_board_qsd8250_ffa.a

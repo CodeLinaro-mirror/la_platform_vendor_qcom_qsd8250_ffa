@@ -15,3 +15,8 @@ CXXFLAGS = -Wl,--no-undefined -m32
 mkheader-8x50 :
 	$(CC) -c $(CFLAGS) $(SRC) -o $(OBJ)
 	$(CXX) $(CXXFLAGS) $(OBJ) -o $@
+
+
+.PHONY : clean
+clean:
+	rm -rf $(OBJ) mkheader-8x50
