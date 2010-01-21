@@ -6,6 +6,7 @@ OBJ = board.o keypad.o panel.o
 CFLAGS := -c -O2 -g -W -Wall
 CFLAGS += -march=armv6
 CFLAGS += -I../../legacy/include
+CFLAGS += -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-exceptions
 
 %.o: %.c
 	$(CC) $(CFLAGS) $< -o $@
