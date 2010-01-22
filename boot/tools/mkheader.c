@@ -25,7 +25,7 @@ int main(int argc, char *argv[])
 	}
 
 	size = s.st_size;
-	base = 0;
+	base = 0xE0000000;
 
 	magic[0] = 0x00000005; /* appsbl */
 	magic[1] = 0x00000002; /* nand */

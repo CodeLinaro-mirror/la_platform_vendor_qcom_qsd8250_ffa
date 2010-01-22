@@ -19,36 +19,36 @@
 #include <boot/flash.h>
 #include <qsd8k/shared.h>
 
-static unsigned apps_flash_start = 595;
+static unsigned apps_flash_start = 676;
 ptentry PTABLE[] = {
     {
         .start = 40,
-        .length = 40,
+        .length = 80,
         .name = "boot",
     },
     {
-        .start = 96,
+        .start = 120,
         .length = 40,
         .name = "cache",
     },
     {
-        .start = 136,
+        .start = 160,
         .length = 40,
         .name = "recovery",
     },
     {
-        .start = 176,
+        .start = 200,
         .length = 3,
         .name = "splash",
     },
     {
-        .start = 179,
+        .start = 203,
         .length = 552,
         .name = "system",
     },
     {
-        .start = 731,
-        .length = 721,
+        .start = 755,
+        .length = 681,
         .name = "userdata",
     },
     {
@@ -64,7 +64,7 @@ const char *board_cmdline(void)
 unsigned board_machtype(void)
 {
     //return 1008000;  // QSD8X50 SURF
-    return 1008002;  // QSD8X50 FFA
+    return 1008003;  // QSD8X50 FFA ST1.5
 }
 
 void board_init()
@@ -103,6 +103,16 @@ void board_init()
 
 void board_usb_init(void)
 {
+    gpio_write(35, 1);
+    gpio_output_enable(35, 1);
+    gpio_write(37, 1);
+    gpio_output_enable(37, 1);
+    gpio_write(42, 1);
+    gpio_output_enable(42, 1);
+    gpio_write(98, 0);
+    gpio_output_enable(98, 1);
+    gpio_write(104, 1);
+    gpio_output_enable(104, 1);
 }
 
 void board_ulpi_init(void)
