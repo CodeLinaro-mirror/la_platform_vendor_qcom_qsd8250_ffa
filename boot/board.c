@@ -64,7 +64,8 @@ const char *board_cmdline(void)
 unsigned board_machtype(void)
 {
     //return 1008000;  // QSD8X50 SURF
-    return 1008003;  // QSD8X50 FFA ST1.5
+    //return 1008003;  // QSD8X50 FFA ST1.5
+    return 2627;  // QSD8X50 FFA ST1.5
 }
 
 void board_init()
