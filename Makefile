@@ -5,7 +5,7 @@ appsboot.mbn :
 	cd boot && $(MAKE)
 	cd ../legacy && $(MAKE)
 	cd boot/tools && $(MAKE)
-	boot/tools/mkheader-8x50 ../legacy/usbloader/usbloader appsboothd.mbn
+	./boot/tools/mkheader-8x50 ../legacy/usbloader/usbloader appsboothd.mbn
 	cat appsboothd.mbn ../legacy/usbloader/usbloader > $@
 
 .PHONY : clean

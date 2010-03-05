@@ -1,5 +1,6 @@
-CC = arm-none-linux-gnueabi-gcc
-AR = arm-none-linux-gnueabi-ar
+CROSS_COMPILE=$(TOOLCHAIN)arm-none-linux-gnueabi-
+CC = $(CROSS_COMPILE)gcc
+AR = $(CROSS_COMPILE)ar
 
 OBJ = board.o keypad.o panel.o
 
