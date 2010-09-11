@@ -46,6 +46,8 @@ TARGET_HAVE_TSLIB := true
 
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
+#if TARGET_GRALLOC_USES_ASHMEM is enabled, set debug.sf.hw=1 in system.prop
+TARGET_GRALLOC_USES_ASHMEM := false
 TARGET_NO_RADIOIMAGE := true
 
 TARGET_GLOBAL_CFLAGS += -mfpu=neon -mfloat-abi=softfp
